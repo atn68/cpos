@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Shop POS - Mobile Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Đảm bảo giao diện luôn ưu tiên chiều cao đầy đủ */
+        .h-screen-mobile {
+            height: 100vh;
+            height: -webkit-fill-available; /* Tối ưu cho Safari */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <div class="h-screen-mobile max-w-md mx-auto bg-white shadow-xl flex flex-col">
+        
+        <header class="p-4 border-b flex justify-between items-center sticky top-0 bg-white z-10">
+            <h1 class="text-xl font-bold text-gray-800">☕ Coffee POS</h1>
+            <div class="flex space-x-2">
+                <button class="text-gray-600 hover:text-red-500"><i data-feather="bell" class="w-6 h-6"></i></button>
+                <button class="text-gray-600 hover:text-green-500"><i data-feather="user" class="w-6 h-6"></i></button>
+            </div>
+        </header>
+
+        <main class="flex-grow overflow-y-auto p-4 space-y-4">
+            <div id="order-summary" class="bg-indigo-50 p-3 rounded-lg md:hidden">
+                <h3 class="font-semibold text-indigo-700">Đơn hàng hiện tại</h3>
+                <p class="text-sm">Tổng cộng: <span class="font-bold">75.000 VNĐ</span> (3 món)</p>
+            </div>
+
+            <h2 class="text-lg font-semibold border-b pb-2">Danh mục (Menu)</h2>
+            <div id="menu-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <div class="bg-white p-3 rounded-lg shadow-md border border-green-500 cursor-pointer hover:shadow-lg transition duration-200">
+                    <p class="text-sm font-semibold">Espresso</p>
+                    <p class="text-xs text-gray-500">Coffee</p>
+                    <p class="text-base font-bold text-green-600">30K</p>
+                    <button class="mt-2 w-full bg-green-500 text-white text-xs py-1 rounded">Thêm</button>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow-md cursor-pointer hover:shadow-lg transition duration-200">
+                    <p class="text-sm font-semibold">Trà Đào</p>
+                    <p class="text-xs text-gray-500">Tea</p>
+                    <p class="text-base font-bold text-gray-600">45K</p>
+                    <button class="mt-2 w-full bg-gray-300 text-gray-800 text-xs py-1 rounded">Thêm</button>
+                </div>
+                </div>
+            
+            </main>
+
+        <footer class="border-t sticky bottom-0 bg-white z-10">
+            <nav class="flex justify-around items-center h-16 text-sm">
+                <a href="#" class="flex flex-col items-center text-green-600">
+                    <i data-feather="coffee" class="w-5 h-5"></i>
+                    <span>Menu</span>
+                </a>
+                <a href="#" class="flex flex-col items-center text-gray-500 hover:text-gray-800">
+                    <i data-feather="list" class="w-5 h-5"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="#" class="flex flex-col items-center text-gray-500 hover:text-gray-800">
+                    <i data-feather="users" class="w-5 h-5"></i>
+                    <span>Members</span>
+                </a>
+            </nav>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+      feather.replace();
+    </script>
+</body>
+</html>
